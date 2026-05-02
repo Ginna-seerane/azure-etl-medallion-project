@@ -1,0 +1,11 @@
+trans_id,prod_code,store_code,sale_amount,sale_date,store_name,region
+T001,P101,S101,29.99,2025-01-15,North Mall,North
+T002,P102,S101,15.50,2025-01-15,North Mall,North
+T003,P101,S102,29.99,2025-01-16,South Plaza,South
+T004,P103,S102,,2025-01-16,South Plaza,South
+T005,P101,S101,29.99,2025-01-17,North Mall,North
+T006,P104,S103,45.00,2025-01-17,East Center,East
+T007,P102,S103,15.50,2025-01-18,East Center,East
+T008,P103,S101,22.99,2025-01-18,North Mall,North
+T009,P105,S101,59.99,2025-01-19,North Mall,North
+T010,P101,S102,29.99,2025-01-19,South Plaza,South

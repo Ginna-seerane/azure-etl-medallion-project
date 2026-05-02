@@ -1,0 +1,79 @@
+{
+    "name": "PL_Medallion_Pipeline",
+    "description": "ETL pipeline for Bronze -> Silver -> Gold transformation using Medallion architecture",
+    "activities": [
+        {
+            "name": "Validate_Bronze_Data",
+            "type": "SqlServerStoredProcedure",
+            "description": "Check if bronze layer has new data",
+            "typeProperties": {
+                "storedProcedureName": "sp_check_bronze_row_count"
+            }
+        },
+        {
+            "name": "Execute_Silver_Transform",
+            "type": "SqlServerStoredProcedure",
+            "dependsOn": [
+                {
+                    "activity": "Validate_Bronze_Data",
+                    "dependencyConditions": ["Succeeded"]
+                }
+            ],
+            "description": "Run bronze to silver transformation logic",
+            "typeProperties": {
+                "storedProcedureName": "sp_refresh_silver_layer"
+            }
+        },
+        {
+            "name": "Execute_Gold_Transform",
+            "type": "SqlServerStoredProcedure",
+            "dependsOn": [
+                {
+                    "activity": "Execute_Silver_Transform",
+                    "dependencyConditions": ["Succeeded"]
+                }
+            ],
+            "description": "Build Kimball star schema from silver layer",
+            "typeProperties": {
+                "storedProcedureName": "sp_build_gold_schema"
+            }
+        },
+        {
+            "name": "Log_Pipeline_Success",
+            "type": "WebActivity",
+            "dependsOn": [
+                {
+                    "activity": "Execute_Gold_Transform",
+                    "dependencyConditions": ["Succeeded"]
+                }
+            ],
+            "description": "Log successful completion to a table",
+            "typeProperties": {
+                "method": "POST",
+                "url": "https://logging-function.azurewebsites.net/api/log",
+                "body": {
+                    "pipeline_status": "SUCCESS",
+                    "execution_timestamp": "@{utcnow()}",
+                    "pipeline_name": "PL_Medallion_Pipeline"
+                }
+            }
+        }
+    ],
+    "parameters": {
+        "process_date": {
+            "type": "string",
+            "defaultValue": "@{utcnow()}"
+        }
+    },
+    "triggers": [
+        {
+            "name": "Daily_Schedule",
+            "type": "ScheduleTrigger",
+            "schedule": {
+                "hours": 6,
+                "minutes": 0,
+                "frequency": "Day"
+            }
+        }
+    ]
+}

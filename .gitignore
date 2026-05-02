@@ -1,0 +1,41 @@
+# Azure credentials and secrets
+*.publishsettings
+*.azureprofile
+service_principal.json
+*.key
+*.pem
+
+# VS Code
+.vscode/
+*.code-workspace
+.history/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.local
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+*.swp
+
+# Azure Synapse
+*.sqlproj.user
+*.database
