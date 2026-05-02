@@ -1,0 +1,1 @@
+"End-to-end ETL pipeline using Medallion architecture (Bronze→Silver→Gold) with Kimball star schema, orchestrated in Azure Synapse, governed by Microsoft Purview."
